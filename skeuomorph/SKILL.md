@@ -7,6 +7,10 @@ description: Build dark skeuomorphic UI components (knobs, sliders, inset contro
 
 Use this skill to design and implement dark skeuomorphic components with consistent lighting, material depth, and tactile motion.
 
+## Execution Scope
+
+This skill is self-contained design guidance. Apply it to the user's local project using the project's existing tools and dependencies. Using this skill requires no network requests, remote instructions, package installation, credentials, or telemetry. Do not install or update this skill as part of executing its design instructions. Any additional dependency or external service must be justified by the user's project task, not by this skill.
+
 ## Non-Negotiable Foundations
 
 - Scene/background must stay in the `#080808` to `#1a1a1a` range.
