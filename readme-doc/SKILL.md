@@ -1,6 +1,6 @@
 ---
-name: readme
-description: Generate professional, visually polished GitHub README files for any project. Use this skill whenever the user wants to create, write, or improve a README, generate project documentation, or produce a GitHub profile/repo overview. Trigger on phrases like "write a README", "create docs for my project", "generate README.md", "make my project documentation", "help me document my project", or any request to create or improve project documentation files. Even if the user only says "document this" or "make a README for this code", use this skill.---
+name: "readme-doc"
+description: Create, review, or improve repository README.md files using verified project information. Use when the user asks to write or update a repository README. Do not trigger for unrelated documentation or GitHub profile READMEs.
 
 ---
 
@@ -13,7 +13,7 @@ Produce complete, professional `README.md` files for any project — from quick 
 
 ## Step 1: Gather Project Information
 
-Before writing anything, collect the facts you need. Check the conversation for already-provided context first — don't ask for things the user already supplied.
+Before writing anything, collect the facts you need. Preserve useful existing content and project naming unless the user requests a redesign. Never invent metrics, capabilities, or links. Omit optional unknowns rather than blocking on them. Check the conversation for already-provided context first — don't ask for things the user already supplied.
 
 **Auto-detect from files when available:**
 
@@ -51,8 +51,7 @@ Assemble the sections below **in order**, including only sections that are relev
 *One-line value proposition — what it does and why it matters*
 
 ![Last Commit](https://img.shields.io/github/last-commit/USERNAME/REPO?style=for-the-badge&logo=git&logoColor=D9E0EE&labelColor=1E202B&color=8ad7eb)
-![TypeScript](https://img.shields.io/badge/typescript-100%25-blue?style=flat-square)
-![Languages](https://img.shields.io/github/languages/count/YOUR-USERNAME/vue?label=languages&color=orange&style=flat-square)
+![Languages](https://img.shields.io/github/languages/count/USERNAME/REPO?style=for-the-badge&logo=git&logoColor=D9E0EE&labelColor=1E202B&color=86dbd7)
 
 
 **Built with:**
@@ -82,14 +81,14 @@ Assemble the sections below **in order**, including only sections that are relev
 **Badge URL patterns:**
 
 Stat badge:
-` ` `
+```
  https://img.shields.io/github/STAT/USERNAME/REPO?style=for-the-badge&logo=ICON&logoColor=D9E0EE&labelColor=1E202B&color=ACCENT_HEX
-` ` `
+```
 
 Tech badge:
-` ` `
+```
 https://img.shields.io/badge/LABEL-1E202B?style=for-the-badge&logo=LOGO_NAME&logoColor=BRAND_HEX
-` ` `
+```
 
 **Header rules:**
 - Title: ALL CAPS, centered
@@ -142,7 +141,8 @@ https://img.shields.io/badge/LABEL-1E202B?style=for-the-badge&logo=LOGO_NAME&log
 
 - Hex values are **without** the `#` prefix
 - For technologies not listed: look up the exact logo name at [simpleicons.org](https://simpleicons.org/)
-- If no Simple Icons entry exists: omit `logo=` and use `logoColor=D9E0EE`
+- Treat the table as a starting point, not a guarantee of current icon availability or brand colors. Verify against the provider before use.
+- If an icon is unavailable or cannot be verified, omit both `logo=` and `logoColor=`.
 
 ---
 
@@ -159,29 +159,30 @@ https://img.shields.io/badge/LABEL-1E202B?style=for-the-badge&logo=LOGO_NAME&log
 
 ### Section 3 — Key Features (include when project has distinct features)
 
-Present as **benefit → capability**, not just a feature list:
+Present each feature as a capability followed by its user benefit:
 
+```markdown
 ## Features
 
 - **Visual Workflow Builder** — Create complex automations with intuitive drag-and-drop
 - **Native Integrations** — Connect with Slack, Gmail, Salesforce, and 47+ other tools
 - **Real-time Monitoring** — Track performance with detailed analytics dashboards
 - **Team Collaboration** — Share and co-edit with role-based permissions
-` ` `
+```
 
 Aim for 3–6 bullets. Each bullet: bold label, em-dash, then the user benefit.
 
 ---
 
 ### Section 4 — Visual Demo (include if demo/screenshot exists or user can provide one)
-` `
+```
 ## Demo
 
 ![Project Demo](https://github.com/user/repo/raw/main/demo.gif)
 
 [Try the Live Demo](https://your-demo-url.com)
 
-` `
+```
 
 If the user has no demo yet, omit the section entirely.
 
@@ -189,21 +190,24 @@ If the user has no demo yet, omit the section entirely.
 
 ### Section 5 — Tech Stack (include when stack is non-trivial)
 
-` ` `markdown
+```markdown
 ## Tech Stack
 
 - **Backend:** Node.js 18+, Express.js, PostgreSQL
 - **Frontend:** React 18, TypeScript, Tailwind CSS
 - **Infrastructure:** Docker, AWS Lambda, Redis
 - **Testing:** Jest, Cypress, GitHub Actions
-` ` `
+```
 
 Group by layer. Only include layers that exist in the project.
 
 ---
 
-### Section 6 — Installation & Setup (always include for code projects)
+### Section 6 — Installation & Setup (include when installation applies)
 
+The following is an illustrative web application example, not a default setup. Include each step only when confirmed by the repository.
+
+````markdown
 ## Getting Started
 
 ### Prerequisites
@@ -213,46 +217,55 @@ Group by layer. Only include layers that exist in the project.
 ### Setup
 
 1. **Clone the repository**
-   ` ` `bash
+   ```bash
    git clone https://github.com/USERNAME/REPO.git
-   ` ` `
+   ```
 
 2. **Navigate to the project directory**
-   ` ` `bash
+   ```bash
    cd REPO
-   ` ` `
+   ```
 
 3. **Install dependencies**
-   ` ` `bash
+   ```bash
    npm install
-   ` ` `
+   ```
 
 4. **Configure environment variables**
-   ` ` `bash
+   ```bash
    cp .env.example .env
-   ` ` `
+   ```
    Edit `.env` with your credentials.
 
 5. **Start the development server**
-   ` ` `bash
+   ```bash
    npm run dev
-   ` ` `
+   ```
 
 6. **Verify installation**
    Open [http://localhost:3000](http://localhost:3000) in your browser.
-` ` `
+````
 
 **Rules:**
 - `cd` is always its own step
 - Each step has a **bold label** + code block
 - Never include a project tree/file structure diagram
 - Remove any sensitive values from example commands
-- Use the correct package manager (npm / yarn / pip / maven / cargo / etc.)
+- Derive the package manager from the `packageManager` field, lockfiles, and existing CI or setup documentation. A manifest alone may not identify it. Resolve conflicting signals before recommending commands.
+- Verify runtime versions, scripts, entry points, environment filenames, services, and ports against repository evidence. Never assume `.env.example`, `npm run dev`, or port 3000 exists.
+- Adapt installation to the project: published packages may need a package install command rather than cloning; scripts may need no dependency installation.
+- Check documented commands against project configuration; run safe checks when feasible and state when commands have not been executed.
 - Double-check all repository URLs
 
 ---
 
-### Section 7 — License (include only if a LICENSE file exists)
+### Section 7 — Usage (include when the project has runnable or callable behavior)
+
+Provide a minimal example of the project's main task after installation: a CLI invocation, library import and call, script command, or application workflow. Use confirmed entry points and APIs. Include expected output only when verified. Do not invent functionality to fill this section.
+
+---
+
+### Section 8 — License (include only if a LICENSE file exists)
 
 ## License
 
@@ -262,7 +275,7 @@ Replace "MIT" with the actual license. If no license file exists, omit this sect
 
 ---
 
-### Section 8 — Support (include if support channels are known)
+### Section 9 — Support (include if support channels are known)
 
 ## Support
 
@@ -287,6 +300,10 @@ Before presenting the README, verify:
 - [ ] All logo names verified against simpleicons.org before including
 - [ ] Tech badges only show technologies confirmed to be in the project
 - [ ] Installation steps use the correct package manager
+- [ ] Commands, prerequisites, environment files, and ports match repository evidence
+- [ ] Usage examples use confirmed APIs or entry points
+- [ ] Markdown fences are balanced and examples render correctly
+- [ ] Statistics and feature claims are supported by project evidence
 - [ ] No sensitive credentials appear in example commands
 - [ ] No placeholder text (USERNAME, REPO) left unfilled
 - [ ] License section present only if a LICENSE file was found
@@ -301,10 +318,10 @@ Before presenting the README, verify:
 2. **Inconsistent stat badge colors** — All stat badges must share `labelColor=1E202B` and `logoColor=D9E0EE`
 3. **Wrong background for tech badges** — Must be `1E202B`, not the brand color
 4. **Swapped colors** — Brand hex belongs in `logoColor=` on a dark background; it is NOT the badge background
-5. **Stale placeholders** — Replace every `USERNAME` / `REPO` with real values or clearly flag them
-6. **Invalid logo names** — Verify at simpleicons.org; wrong names render as broken badges silently
+5. **Stale placeholders** — Replace every template placeholder with verified values; omit optional content whose values are unknown, and ask only when missing information is essential
+6. **Invalid logo names** — Verify at simpleicons.org; unsupported names may leave the badge without its intended icon
 7. **Invented URLs** — Never fabricate demo links, docs URLs, or Discord invites
-8. **Wrong package manager** — Match the manifest (package.json → npm/yarn, requirements.txt → pip, etc.)
+8. **Wrong package manager** — Check the declared package manager, lockfiles, CI commands, and existing setup documentation
 9. **Footer sections** — Do not add a footer by default
 10. **Project tree diagrams** — Do not include file structure diagrams in the READMEs
 11. **License section without LICENSE file** — Only include if a license file is actually present
