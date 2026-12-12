@@ -28,10 +28,16 @@ A comprehensive collection of reusable agent skills designed for LLM users. Skil
 
 ## Available Skills
 
-### [README ](readme/)
+### [readme-doc](readme-doc/)
 Generate professional, visually polished GitHub `README.md` files for any project. Features polished headers with badges, auto-detection of project structure, and best-practice documentation templates.
 
 **Use when:** Creating project documentation, writing repo READMEs, or generating project overviews.
+
+Previously named `readme`; `readme-doc` is the same skill under its current name. Install only `readme-doc`.
+
+```bash
+npx skills add razeevascx/skills --skill readme-doc
+```
 
 ## Tech Stack
 
@@ -67,7 +73,7 @@ Refer to the individual skill directory's `SKILL.md` for complete details.
 ```
 skills/
 ├── README.md           # This file
-├── readme/             # README generator skill
+├── readme-doc/         # README generator skill
 │   └── SKILL.md        # Full documentation
 ```
 
